@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quick Chat - Museum Booking Assistant">
+    <title>Quick Chat - Book Museum Tickets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hover-scale { transition: all 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-effect">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center text-white font-bold text-lg">
+                        <i class="fas fa-museum"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Quick Chat</span>
+                </div>
+                <div class="hidden md:flex gap-8">
+                    <a href="#features" class="hover:text-purple-600 transition">Features</a>
+                    <a href="#how-it-works" class="hover:text-purple-600 transition">How It Works</a>
+                    <a href="#pricing" class="hover:text-purple-600 transition">Pricing</a>
+                </div>
+                <a href="{{ url_for('logedin33') }}" class="px-6 py-2 gradient-bg text-white rounded-lg hover-scale">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                Book Museum Tickets with <span class="gradient-text">AI Chat</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Experience hassle-free museum ticket booking. Chat with our intelligent assistant to explore museums, get pricing, and book tickets in minutes.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('logedin33') }}" class="px-8 py-4 gradient-bg text-white rounded-lg text-lg font-semibold hover-scale inline-flex items-center justify-center gap-2">
+                    <i class="fas fa-comments"></i> Start Chatting Now
+                </a>
+                <a href="#features" class="px-8 py-4 border-2 border-purple-600 text-purple-600 rounded-lg text-lg font-semibold hover:bg-purple-50 transition inline-flex items-center justify-center gap-2">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Why Choose Quick Chat?</h2>
+                <p class="text-xl text-gray-600">Everything you need for a seamless museum booking experience</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card-hover glass-effect rounded-xl p-8 border border-purple-200/50">
+                    <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI-Powered Chat</h3>
+                    <p class="text-gray-600">Have a natural conversation with our intelligent assistant. Ask anything about museums, prices, and bookings.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card-hover glass-effect rounded-xl p-8 border border-purple-200/50">
+                    <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Real-Time Pricing</h3>
+                    <p class="text-gray-600">Get instant pricing information for different ticket types - Adult, Child, Senior, and Student rates.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card-hover glass-effect rounded-xl p-8 border border-purple-200/50">
+                    <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Secure Booking</h3>
+                    <p class="text-gray-600">Book and pay securely with multiple payment options including UPI, Cards, and Digital Wallets.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card-hover glass-effect rounded-xl p-8 border border-purple-200/50">
+                    <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Multi-State Coverage</h3>
+                    <p class="text-gray-600">Access museums across multiple states and regions. Always finding the perfect museum for you.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card-hover glass-effect rounded-xl p-8 border border-purple-200/50">
+                    <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Instant Confirmation</h3>
+                    <p class="text-gray-600">Get immediate booking confirmation with ticket details sent to your email instantly.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card-hover glass-effect rounded-xl p-8 border border-purple-200/50">
+                    <div class="w-16 h-16 gradient-bg rounded-lg flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">24/7 Support</h3>
+                    <p class="text-gray-600">Our AI assistant is available round the clock to help with your questions and bookings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600">Simple 4-step process to book your museum tickets</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6">1</div>
+                    <h3 class="text-xl font-bold mb-3">Chat with AI</h3>
+                    <p class="text-gray-600">Start a conversation and let our AI guide you through the process</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <i class="fas fa-arrow-right text-purple-600 text-2xl"></i>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6">2</div>
+                    <h3 class="text-xl font-bold mb-3">Select Museum</h3>
+                    <p class="text-gray-600">Choose your preferred museum and ticket type</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <i class="fas fa-arrow-right text-purple-600 text-2xl"></i>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6">3</div>
+                    <h3 class="text-xl font-bold mb-3">Review & Pay</h3>
+                    <p class="text-gray-600">Review prices and complete payment securely</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <i class="fas fa-arrow-right text-purple-600 text-2xl"></i>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6">4</div>
+                    <h3 class="text-xl font-bold mb-3">Confirmation</h3>
+                    <p class="text-gray-600">Get instant ticket confirmation via email</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Simple Transparent Pricing</h2>
+                <p class="text-xl text-gray-600">No hidden charges, just fair museum ticket prices</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pricing Card 1 -->
+                <div class="card-hover rounded-xl overflow-hidden border-2 border-gray-200">
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Adult</h3>
+                        <p class="text-purple-100">Full Price Access</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-4xl font-bold mb-4">₹300<span class="text-lg text-gray-500 font-normal">/ticket</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Full museum access</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> All exhibitions</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Guided tours</li>
+                        </ul>
+                        <button class="w-full px-6 py-2 border-2 border-purple-600 text-purple-600 rounded-lg font-semibold hover:bg-purple-50 transition">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pricing Card 2 -->
+                <div class="card-hover rounded-xl overflow-hidden border-2 border-purple-600 relative">
+                    <div class="absolute top-0 right-0 bg-purple-600 text-white px-4 py-1 text-sm font-bold">Popular</div>
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Children</h3>
+                        <p class="text-purple-100">Ages 5-12</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-4xl font-bold mb-4">₹150<span class="text-lg text-gray-500 font-normal">/ticket</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Full museum access</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Kid-friendly tours</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Interactive exhibits</li>
+                        </ul>
+                        <button class="w-full px-6 py-2 gradient-bg text-white rounded-lg font-semibold hover-scale">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pricing Card 3 -->
+                <div class="card-hover rounded-xl overflow-hidden border-2 border-gray-200">
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Senior/Student</h3>
+                        <p class="text-purple-100">Special Rates</p>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-4xl font-bold mb-4">₹100<span class="text-lg text-gray-500 font-normal">/ticket</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Full museum access</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Expert commentary</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Special discounts</li>
+                        </ul>
+                        <button class="w-full px-6 py-2 border-2 border-purple-600 text-purple-600 rounded-lg font-semibold hover:bg-purple-50 transition">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 gradient-bg">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <h2 class="text-4xl font-bold mb-6">Ready to Book Your Museum Tickets?</h2>
+            <p class="text-xl mb-8 text-purple-100">Start chatting with our AI assistant now. It only takes minutes to book and pay.</p>
+            <a href="{{ url_for('logedin33') }}" class="px-8 py-4 bg-white text-purple-600 rounded-lg text-lg font-semibold hover-scale inline-flex items-center gap-2">
+                <i class="fas fa-comments"></i> Start Chat Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-white font-bold">
+                            <i class="fas fa-museum"></i>
+                        </div>
+                        <span class="font-bold">Quick Chat</span>
+                    </div>
+                    <p class="text-gray-400">Book museum tickets with AI</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">Security</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Quick Chat. All rights reserved. | Book Museum Tickets with AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Chat - Museum Booking Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body { background: linear-gradient(135deg, #0f1724 0%, #0b1220 100%); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    
+    .chat-container { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    
+    .msg-bot { background: linear-gradient(135deg, #6b46c1, #7c3aed); border-radius: 16px; border-bottom-left-radius: 4px; max-width: 80%; word-wrap: break-word; }
+    .msg-user { background: linear-gradient(135deg, #1f2937, #374151); border-radius: 16px; border-bottom-right-radius: 4px; max-width: 80%; word-wrap: break-word; }
+    
+    .proceed-pay { background: linear-gradient(135deg, #10b981, #059669) !important; color: white !important; border: none !important; padding: 10px 20px !important; border-radius: 6px !important; font-weight: 600 !important; cursor: pointer !important; transition: all 0.3s ease !important; display: inline-block !important; margin-top: 8px !important; font-size: 14px !important; }
+    .proceed-pay:hover { background: linear-gradient(135deg, #059669, #047857) !important; transform: translateY(-2px) !important; box-shadow: 0 10px 20px rgba(16,185,129,0.3) !important; }
+    
+    #messages { display: flex; flex-direction: column; gap: 14px; }
+    .message-wrapper { display: flex; gap: 10px; align-items: flex-end; width: 100%; }
+    .message-wrapper.user { justify-content: flex-end; }
+    .message-wrapper.bot { justify-content: flex-start; }
+    .bot-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #6b46c1, #7c3aed); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; font-size: 14px; }
+    
+    .price-table { background: rgba(255,255,255,0.05); border-left: 3px solid #6b46c1; padding: 12px; border-radius: 6px; margin: 8px 0; font-size: 13px; }
+    .price-table table { width: 100%; border-collapse: collapse; }
+    .price-table td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .price-table td:last-child { text-align: right; }
+  </style>
+</head>
+<body>
+  <!-- Main Chat Container - Full Screen -->
+  <div class="w-screen h-screen flex bg-gradient-to-br from-[#0f1724] to-[#0b1220] p-0 m-0">
+    <div class="w-full h-full chat-container rounded-none flex flex-col">
+      
+      <!-- Header -->
+      <div class="border-b border-white/10 px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center font-bold text-white text-lg flex-shrink-0">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-white m-0">Quick Chat</h1>
+            <p class="text-xs text-gray-400 m-0">Museum Booking Assistant</p>
+          </div>
+        </div>
+        <div class="flex gap-2 flex-shrink-0 items-center">
+          <!-- Language Selector -->
+          <select id="language-select" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs transition-all border border-white/20 cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="ml">മലയാളം</option>
+          </select>
+          <button id="new-chat-btn" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs transition-all">
+            <i class="fas fa-redo mr-1"></i>New Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Area - Scrollable -->
+      <div class="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-4" id="messages" style="min-height: 0; display: flex; flex-direction: column;"></div>
+
+      <!-- Input Area -->
+      <div class="border-t border-white/10 px-6 py-4 bg-white/[0.02] flex-shrink-0">
+        <form id="chat-form" class="flex gap-3">
+          <input 
+            type="text" 
+            id="chat-input" 
+            placeholder="Type 'book my ticket' or ask about museums..." 
+            class="flex-1 px-4 py-2.5 bg-white/[0.05] border border-white/20 rounded-full text-white placeholder-white/50 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/30 transition-all text-sm"
+            autocomplete="off"
+          >
+          <button type="submit" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-semibold transition-all transform hover:scale-105 flex-shrink-0">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@google-cloud/translate@9.0.0/build/src/index.min.js"></script>
+  <script>
+    const messagesDiv = document.getElementById('messages');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const languageSelect = document.getElementById('language-select');
+    const newChatBtn = document.getElementById('new-chat-btn');
+
+    let currentLanguage = 'en';
+    let messageHistory = []; // Store all messages with their original content
+    const translationCache = {}; // Cache translations to avoid re-translating
+
+    // Load translation service
+    async function translateText(text, targetLanguage) {
+      if (targetLanguage === 'en') return text;
+      
+      const cacheKey = `${text}:${targetLanguage}`;
+      if (translationCache[cacheKey]) {
+        return translationCache[cacheKey];
+      }
+
+      try {
+        const response = await fetch('/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, language: targetLanguage })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          translationCache[cacheKey] = data.translated_text;
+          return data.translated_text;
+        }
+      } catch (error) {
+        console.error('Translation error:', error);
+      }
+      return text;
+    }
+
+    // Language selection change
+    languageSelect.addEventListener('change', async (e) => {
+      currentLanguage = e.target.value;
+      
+      // Re-translate all bot messages currently displayed
+      const botMessages = messagesDiv.querySelectorAll('.message-wrapper.bot');
+      for (const msgWrapper of botMessages) {
+        const msgDiv = msgWrapper.querySelector('.msg-bot');
+        const originalIndex = Array.from(messagesDiv.querySelectorAll('.message-wrapper.bot')).indexOf(msgWrapper);
+        
+        if (originalIndex < messageHistory.length) {
+          const original = messageHistory[originalIndex]?.content || msgDiv.textContent;
+          
+          if (currentLanguage === 'en') {
+            msgDiv.innerHTML = original;
+          } else {
+            const translated = await translateText(original, currentLanguage);
+            msgDiv.innerHTML = translated;
+          }
+        }
+      }
+    });
+
+    // New chat button
+    newChatBtn.addEventListener('click', () => {
+      messagesDiv.innerHTML = '';
+      messageHistory = [];
+      translationCache = {};
+      input.value = '';
+      currentLanguage = 'en';
+      languageSelect.value = 'en';
+      addMessage('👋 Hello! Type "book my ticket" to get started, or ask me about museums and ticket prices.', 'bot');
+    });
+
+    // Add initial greeting
+    window.addEventListener('load', () => {
+      addMessage('👋 Hello! Type "book my ticket" to get started, or ask me about museums and ticket prices.', 'bot');
+    });
+
+    // Handle form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const userMessage = input.value.trim();
+      if (!userMessage) return;
+
+      // Display user message (always in original language)
+      addMessage(userMessage, 'user');
+      input.value = '';
+      input.focus();
+
+      try {
+        // Send to backend
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: userMessage })
+        });
+
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const data = await response.json();
+        
+        // Display bot response
+        if (data.response) {
+          addMessage(data.response, 'bot');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        addMessage('❌ Sorry, something went wrong. Please try again.', 'bot');
+      }
+    });
+
+    /**
+     * Add a message to the chat
+     * @param {string} content - The message content (can include HTML for bot messages)
+     * @param {string} sender - 'user' or 'bot'
+     */
+    async function addMessage(content, sender) {
+      const messageWrapper = document.createElement('div');
+      messageWrapper.className = `message-wrapper ${sender}`;
+
+      if (sender === 'bot') {
+        // Store original content for translation
+        messageHistory.push({ sender: 'bot', content: content });
+
+        // Bot message with avatar
+        const avatar = document.createElement('div');
+        avatar.className = 'bot-avatar';
+        avatar.innerHTML = '<i class="fas fa-robot"></i>';
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg-bot px-4 py-3 text-white';
+        
+        // If language is not English, translate
+        if (currentLanguage === 'en') {
+          msgDiv.innerHTML = content;
+        } else {
+          // Extract plain text from HTML for translation
+          const tempDiv = document.createElement('div');
+          tempDiv.innerHTML = content;
+          const plainText = tempDiv.innerText;
+          const translated = await translateText(plainText, currentLanguage);
+          msgDiv.textContent = translated;
+        }
+
+        messageWrapper.appendChild(avatar);
+        messageWrapper.appendChild(msgDiv);
+      } else {
+        // Store user message
+        messageHistory.push({ sender: 'user', content: content });
+
+        // User message (plain text, don't translate)
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg-user px-4 py-3 text-white';
+        msgDiv.textContent = content;
+        messageWrapper.appendChild(msgDiv);
+      }
+
+      messagesDiv.appendChild(messageWrapper);
+
+      // Attach event listeners to any payment buttons
+      setTimeout(() => {
+        document.querySelectorAll('.proceed-pay').forEach(btn => {
+          if (!btn.dataset.handled) {
+            btn.addEventListener('click', function(e) {
+              e.preventDefault();
+              const total = this.getAttribute('data-total');
+              const summary = encodeURIComponent(this.getAttribute('data-summary') || '');
+              const breakdown = encodeURIComponent(this.getAttribute('data-breakdown') || '{}');
+              window.location.href = `/payment?total=${total}&summary=${summary}&price_breakdown=${breakdown}`;
+            });
+            btn.dataset.handled = 'true';
+          }
+        });
+      }, 50);
+
+      // Auto-scroll to latest message
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script>
+</body>
+</html>

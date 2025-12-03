@@ -1,0 +1,11 @@
+Flask
+translate
+gTTS
+pygame
+SpeechRecognition
+librosa
+sounddevice
+numpy
+pandas
+Pillow
+reportlab

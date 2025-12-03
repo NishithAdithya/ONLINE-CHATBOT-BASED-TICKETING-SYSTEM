@@ -1,0 +1,17 @@
+.modern-museum {
+    background-image: url('https://images.unsplash.com/photo-1565060169194-590884d52e59?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=2850&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.exhibition1 {
+    background-image: url('https://images.unsplash.com/photo-1557177324-56c542165309?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+}
+
+.exhibition2 {
+    background-image: url('https://images.unsplash.com/photo-1544967082-d9d25d867d66?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=2850&q=80');
+}
+
+.exhibition3 {
+    background-image: url('https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=2850&q=80');
+}

@@ -1,0 +1,17 @@
+Country,State,Museum,Tickets,Total Price,UPI Number,OTP,Payment Status
+India,Karnataka,narendra modi musium,"Adult: 3, Child: 2, Senior: 2, Student: 0",2900,8088@ibl,555956,Failed
+india,Karnataka,Visvesvaraya Industrial and Technological Museum,"Adult: 1, Child: 0, Senior: 2, Student: 0",323.37,Ibl@2345,552582,Success
+india,Karnataka,Mysore Sand Sculpture Museum,"Adult: 1, Child: 2, Senior: 2, Student: 2",467.65999999999997,3243234554321,338230,Success
+hi,karnataka,Visvesvaraya Industrial and Technological Museum,"Adult: 3, Child: 0, Senior: 0, Student: 0",588.39,768576465678,635767,Success
+hii,karnataka,Janapada Loka,"Adult: 2, Child: 1, Senior: 2, Student: 2",636.7800000000001,1234567890,655935,Success
+india,karnataka,Janapada Loka,"Adult: 2, Child: 1, Senior: 0, Student: 2",536.38,8974568950,764128,Success
+india,karnataka,Janapada Loka,"Adult: 2, Child: 1, Senior: 2, Student: 1",521.61,8956235623,784692,Success
+karnataka,karnataka,janapada loka,"Adult: 2, Child: 2, Senior: 2, Student: 2",706.2,7411309912,679584,Success
+N/A,N/A,2 adult,2 adult,236.62,7411309912,531527,Success
+N/A,N/A,"2 adult, 3 child","2 adult, 3 child",444.88,7411309912,920015,Success
+N/A,N/A,"2 adult, 3 child","2 adult, 3 child",444.88,7411309912,641915,Success
+N/A,N/A,"2 adult, 3 child","2 adult, 3 child",444.88,7411309912,260306,Success
+N/A,N/A,"3 adult, 2 child, 2 senior","3 adult, 2 child, 2 senior",594.17,7411309912,235116,Success
+N/A,N/A,"2 adult, 4 child, 3 senior","2 adult, 4 child, 3 senior",664.9,1236547890,532108,Success
+N/A,N/A,"2 adult, 3 child, 2 senior","2 adult, 3 child, 2 senior",545.28,7894561234,652035,Success
+N/A,N/A,"3 adult, 2 child, 2 senior","3 adult, 2 child, 2 senior",594.17,1234567890,944707,Success

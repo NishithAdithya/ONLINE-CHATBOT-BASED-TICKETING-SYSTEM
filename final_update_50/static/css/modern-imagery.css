@@ -1,0 +1,69 @@
+/* Modern Hero Backgrounds */
+.hero-museum {
+    background-image: url('https://i.pinimg.com/originals/8c/31/06/8c31068b7492a533f20f179c5fd4396c.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-exhibition {
+    background-image: url('https://i.pinimg.com/originals/d9/3d/e1/d93de1165d3727e20d7906ee8f3e9750.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-digital {
+    background-image: url('https://i.pinimg.com/originals/b5/6c/c8/b56cc8fd871f68d15d966c6234e40033.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Login Background */
+.login-bg {
+    background-image: url('https://i.pinimg.com/originals/2b/c9/70/2bc970ea829fb10d09d7b7ae96b95753.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Chat Interface Background */
+.chat-bg {
+    background-image: url('https://i.pinimg.com/originals/1c/54/f7/1c54f7b06d7723c21afc5035bf88a5ef.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Gallery Images */
+.gallery-1 {
+    background-image: url('https://i.pinimg.com/originals/6a/82/c0/6a82c0e87993e1c10a70dbab852ca674.jpg');
+}
+
+.gallery-2 {
+    background-image: url('https://i.pinimg.com/originals/d9/3d/e1/d93de1165d3727e20d7906ee8f3e9750.jpg');
+}
+
+.gallery-3 {
+    background-image: url('https://i.pinimg.com/originals/b5/6c/c8/b56cc8fd871f68d15d966c6234e40033.jpg');
+}
+
+/* Overlay Effects */
+.overlay-dark::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%);
+    z-index: 1;
+}
+
+.overlay-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+    z-index: 1;
+}
